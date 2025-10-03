@@ -8,18 +8,25 @@ import { Product } from '../../models/product.model';
   styleUrls: ['./product.component.scss']
 })
 export class ProductComponent {
-
   @Input() product: Product = {
-    id: '',
+    id: 0,
     price: 0,
     images: [],
     title: '',
+    description: '',
+    slug: '',
     category: {
-      id:'',
-      name:'',
+      id: 0,
+      name: '',
+      slug: '',
+      image: '',
+      creationAt: new Date(),
+      updatedAt: new Date(),
     },
-    description: ''
+    creationAt: new Date(),
+    updatedAt: new Date(),
   };
+
   @Output() addedProduct = new EventEmitter<Product>();
 
   constructor() { }
