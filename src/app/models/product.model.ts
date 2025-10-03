@@ -18,3 +18,13 @@ export interface Category {
   creationAt: Date;
   updatedAt: Date;
 }
+
+export interface CreateProductDTO
+  extends Omit<
+    Product,
+    'id' | 'category' | 'creationAt' | 'updatedAt' | 'slug'
+  > {
+  categoryId: number;
+}
+
+export interface UpdateProductDTO extends Partial<CreateProductDTO> {}

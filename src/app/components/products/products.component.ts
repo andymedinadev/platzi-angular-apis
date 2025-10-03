@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 
-import { Product } from '../../models/product.model';
+import {
+  CreateProductDTO,
+  Product,
+  UpdateProductDTO,
+} from 'src/app/models/product.model';
 
 import { StoreService } from '../../services/store.service';
 import { ProductsService } from '../../services/products.service';
@@ -43,6 +47,60 @@ export class ProductsComponent implements OnInit {
     this.productsService.getProductById(id).subscribe((data) => {
       this.toggleProductDetail();
       this.productChosen = data;
+    });
+  }
+
+  createNewProduct() {
+    const product: CreateProductDTO = {
+      title: 'Test',
+      price: 100,
+      description: 'TestingCreate',
+      images: ['https://i.imgur.com/9LFjwpI.jpeg'],
+      categoryId: 1,
+    };
+
+    this.productsService
+      .create(product)
+      .subscribe((data) => this.products.unshift(data));
+  }
+
+  updateProduct() {
+    if (!this.productChosen) {
+      return;
+    }
+
+    if (this.showProductDetail) {
+      this.toggleProductDetail();
+    }
+
+    const changes: UpdateProductDTO = {
+      title: 'TestEDITED',
+      price: 500,
+      description: 'someDescription',
+    };
+
+    this.productsService
+      .update(this.productChosen.id, changes)
+      .subscribe((data) => {
+        const index = this.products.findIndex((item) => item.id === data.id);
+        this.products[index] = data;
+      });
+  }
+
+  deleteProduct() {
+    if (!this.productChosen) {
+      return;
+    }
+
+    this.productsService.delete(this.productChosen.id).subscribe((data) => {
+      const index = this.products.findIndex(
+        (item) => item.id === this.productChosen?.id
+      );
+
+      this.products.splice(index, 1);
+
+      console.log('deleted:', data);
+      this.showProductDetail = false;
     });
   }
 }

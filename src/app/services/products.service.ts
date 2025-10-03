@@ -1,7 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
-import { Product } from 'src/app/models/product.model';
+import {
+  CreateProductDTO,
+  Product,
+  UpdateProductDTO,
+} from 'src/app/models/product.model';
 
 @Injectable({
   providedIn: 'root',
@@ -17,5 +21,17 @@ export class ProductsService {
 
   getProductById(id: number) {
     return this.http.get<Product>(`${this.API_URL}/${id}`);
+  }
+
+  create(data: CreateProductDTO) {
+    return this.http.post<Product>(this.API_URL, data);
+  }
+
+  update(id: number, data: UpdateProductDTO) {
+    return this.http.put<Product>(`${this.API_URL}/${id}`, data);
+  }
+
+  delete(id: number) {
+    return this.http.delete<boolean>(`${this.API_URL}/${id}`);
   }
 }
