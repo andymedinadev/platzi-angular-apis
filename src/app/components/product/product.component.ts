@@ -27,11 +27,16 @@ export class ProductComponent {
     updatedAt: new Date(),
   };
 
-  @Output() addedProduct = new EventEmitter<Product>();
+  @Output() showProduct = new EventEmitter<number>();
+  @Output() addProduct = new EventEmitter<Product>();
 
   constructor() {}
 
   onAddToCart() {
-    this.addedProduct.emit(this.product);
+    this.addProduct.emit(this.product);
+  }
+
+  onShowDetail() {
+    this.showProduct.emit(this.product.id);
   }
 }

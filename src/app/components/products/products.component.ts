@@ -15,10 +15,11 @@ export class ProductsComponent implements OnInit {
   total = 0;
   products: Product[] = [];
   showProductDetail = false;
+  productChosen: Product | null = null;
 
   constructor(
     private storeService: StoreService,
-    private productsService: ProductsService,
+    private productsService: ProductsService
   ) {
     this.myShoppingCart = this.storeService.getShoppingCart();
   }
@@ -36,5 +37,12 @@ export class ProductsComponent implements OnInit {
 
   toggleProductDetail() {
     this.showProductDetail = !this.showProductDetail;
+  }
+
+  onShowDetail(id: number) {
+    this.productsService.getProductById(id).subscribe((data) => {
+      this.toggleProductDetail();
+      this.productChosen = data;
+    });
   }
 }
