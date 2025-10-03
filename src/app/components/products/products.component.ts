@@ -17,9 +17,13 @@ import { ProductsService } from '../../services/products.service';
 export class ProductsComponent implements OnInit {
   myShoppingCart: Product[] = [];
   total = 0;
+
   products: Product[] = [];
   showProductDetail = false;
   productChosen: Product | null = null;
+
+  limit = 10;
+  offset = 0;
 
   constructor(
     private storeService: StoreService,
@@ -29,9 +33,12 @@ export class ProductsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.productsService.getAllProducts().subscribe((data) => {
-      this.products = data;
-    });
+    this.productsService
+      .getProducts(this.limit, this.offset)
+      .subscribe((data) => {
+        this.products = data;
+        this.offset += this.limit;
+      });
   }
 
   onAddToShoppingCart(product: Product) {
@@ -102,5 +109,14 @@ export class ProductsComponent implements OnInit {
       console.log('deleted:', data);
       this.showProductDetail = false;
     });
+  }
+
+  loadMore() {
+    this.productsService
+      .getProducts(this.limit, this.offset)
+      .subscribe((data) => {
+        this.products = this.products.concat(data);
+        this.offset += this.limit;
+      });
   }
 }

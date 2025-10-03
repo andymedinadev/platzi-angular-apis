@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 
 import {
   CreateProductDTO,
@@ -15,7 +15,21 @@ export class ProductsService {
 
   private readonly API_URL = 'https://api.escuelajs.co/api/v1/products';
 
-  getAllProducts() {
+  getProducts(limit?: number, offset?: number) {
+    if (limit != null || offset != null) {
+      let params = new HttpParams();
+
+      if (limit != null) {
+        params = params.set('limit', limit.toString());
+      }
+
+      if (offset != null) {
+        params = params.set('offset', offset.toString());
+      }
+
+      return this.http.get<Product[]>(this.API_URL, { params });
+    }
+
     return this.http.get<Product[]>(this.API_URL);
   }
 
