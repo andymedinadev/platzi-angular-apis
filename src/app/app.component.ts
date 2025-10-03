@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 
-import { Product } from './models/product.model';
+import { UsersService } from './services/users.service';
+import { AuthService } from './services/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -10,6 +11,28 @@ import { Product } from './models/product.model';
 export class AppComponent {
   imgParent = '';
   showImg = true;
+
+  constructor(
+    private usersService: UsersService,
+    private authService: AuthService
+  ) {}
+
+  createUser() {
+    this.usersService
+      .create({
+        avatar: 'somePic.jpg',
+        email: 'test@mail.com',
+        name: 'TestName',
+        password: 'password',
+      })
+      .subscribe((rta) => console.log(rta));
+  }
+
+  login() {
+    this.authService
+      .login('test@mail.com', 'password')
+      .subscribe((rta) => console.log(rta));
+  }
 
   onLoaded(img: string) {}
 
