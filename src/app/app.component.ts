@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 
-import { UsersService } from './services/users.service';
-import { AuthService } from './services/auth.service';
+import { FilesService } from './services/files.service';
 
 @Component({
   selector: 'app-root',
@@ -11,11 +10,9 @@ import { AuthService } from './services/auth.service';
 export class AppComponent {
   imgParent = '';
   showImg = true;
+  imgRta = '';
 
-  constructor(
-    private usersService: UsersService,
-    private authService: AuthService
-  ) {}
+  constructor(private filesService: FilesService) {}
 
   // createUser() {
   //   this.usersService
@@ -32,5 +29,26 @@ export class AppComponent {
 
   toggleImg() {
     this.showImg = !this.showImg;
+  }
+
+  downloadPDF() {
+    this.filesService
+      .getFile(
+        'testFile.pdf',
+        'https://young-sands-07814.herokuapp.com/api/files/dummy.pdf',
+        'application/pdf'
+      )
+      .subscribe();
+  }
+
+  onUpload(event: Event) {
+    const element = event.target as HTMLInputElement;
+    const file = element.files?.item(0);
+
+    if (file) {
+      this.filesService
+        .uploadFile(file)
+        .subscribe((rta) => (this.imgRta = rta.location));
+    }
   }
 }
