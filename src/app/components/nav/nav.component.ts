@@ -39,8 +39,6 @@ export class NavComponent implements OnInit {
   }
 
   getProfile() {
-    this.authService
-      .profile(this.token)
-      .subscribe((profile) => (this.profile = profile));
+    this.authService.profile().subscribe((profile) => (this.profile = profile));
   }
 }
