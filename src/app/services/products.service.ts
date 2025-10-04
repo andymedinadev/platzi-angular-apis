@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 
 import { environment } from 'src/environments/environment';
+import { checkTime } from 'src/app/interceptors/time.interceptor';
 import {
   CreateProductDTO,
   Product,
@@ -28,10 +29,13 @@ export class ProductsService {
         params = params.set('offset', offset.toString());
       }
 
-      return this.http.get<Product[]>(this.API_URL, { params });
+      return this.http.get<Product[]>(this.API_URL, {
+        params,
+        context: checkTime(),
+      });
     }
 
-    return this.http.get<Product[]>(this.API_URL);
+    return this.http.get<Product[]>(this.API_URL, { context: checkTime() });
   }
 
   getProductById(id: number) {
